@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela de Login</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 20% 30%, #6a00f4, #0f0c29 70%);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* Fundo neon */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: 0;
+    }
+    body::before {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(140,82,255,0.7), transparent 70%);
+      top: -200px; left: -200px;
+      animation: float 6s infinite alternate ease-in-out;
+    }
+    body::after {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,255,255,0.4), transparent 70%);
+      bottom: -200px; right: -200px;
+      animation: float 8s infinite alternate-reverse ease-in-out;
+    }
+    @keyframes float {
+      from { transform: translateY(0px) translateX(0px); }
+      to   { transform: translateY(40px) translateX(30px); }
+    }
+
+    /* Card login */
+    .container {
+      display: flex;
+      width: 700px;
+      background: #1c1c3c;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(140, 82, 255, 0.6);
+      position: relative;
+      z-index: 2;
+    }
+    .left, .right {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .left { background: #232347; }
+    .right { background: #6a00f4; text-align: center; }
+
+    .left h2, .right h2 { margin-bottom: 10px; }
+    .left p, .right p { font-size: 0.9rem; margin-bottom: 20px; color: #ccc; }
+
+    .left input {
+      margin-bottom: 15px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #2d2d5a;
+      color: #fff;
+    }
+    .left input:focus {
+      outline: none;
+      box-shadow: 0 0 12px rgba(140,82,255,0.8);
+    }
+
+    .left button, .right button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .left button {
+      background: linear-gradient(90deg, #6a00f4, #a64aff);
+      color: #fff;
+    }
+    .left button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 18px rgba(140,82,255,0.8);
+    }
+    .right button {
+      background: #fff;
+      color: #6a00f4;
+    }
+    .right button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 18px rgba(255,255,255,0.8);
+    }
+
+    /* Modal cadastro */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .modal.active { display: flex; }
+
+    .modal-content {
+      background: #fff;
+      color: #000;
+      padding: 30px;
+      border-radius: 12px;
+      width: 350px;
+      text-align: center;
+      animation: showUp 0.4s ease;
+    }
+    @keyframes showUp {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-content h2 { margin-bottom: 20px; }
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .modal-content button {
+      width: 100%;
+      padding: 12px;
+      background: #6a00f4;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .modal-content button:hover { background: #5100bd; }
+
+    .fechar {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #555;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Login -->
+    <div class="left">
+      <h2>Acesse sua conta</h2>
+      <p>Entre e descubra um mundo de possibilidades.</p>
+      <input type="text" placeholder="Nome de usuário">
+      <input type="password" placeholder="Sua senha secreta">
+      <button onclick="entrar()">Entrar</button>
+    </div>
+
+    <!-- Criar conta -->
+    <div class="right">
+      <h2>Novo por aqui?</h2>
+      <p>Junte-se a nós e faça parte da nossa comunidade!</p>
+      <button onclick="abrirCadastro()">Criar Conta</button>
+    </div>
+  </div>
+
+  <!-- Modal Cadastro -->
+  <div class="modal" id="cadastroModal">
+    <div class="modal-content">
+      <h2>Crie sua Conta</h2>
+      <input type="text" placeholder="Nome de usuário">
+      <input type="email" placeholder="Seu e-mail">
+      <input type="password" placeholder="Digite sua senha">
+      <input type="password" placeholder="Confirme sua senha">
+      <button>Cadastrar</button>
+      <div class="fechar" onclick="fecharCadastro()">Já tem conta? Fechar</div>
+    </div>
+  </div>
+
+  <script>
+    function entrar() {
+      alert("Login realizado! (Aqui você pode redirecionar para o dashboard.html)");
+    }
+    function abrirCadastro() {
+      document.getElementById("cadastroModal").classList.add("active");
+    }
+    function fecharCadastro() {
+      document.getElementById("cadastroModal").classList.remove("active");
+    }
+  </script>
+</body>
+</html>
